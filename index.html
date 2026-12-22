@@ -1,100 +1,104 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=aris.html">
-  <title>do you love me? — Aris, Ceylan &amp; Kellen</title>
-  <script>location.replace('aris.html');</script>
+  <title>do you love me? — Aris, Ceylan & Kellen</title>
   <style>
-    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; background: #100d18; color: #f8f3ff; }
-    * { box-sizing: border-box; }
-    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 50% 0%, #382345 0, #17111f 48%, #0b0910 100%); }
-    main { width: min(850px, 100%); border: 1px solid #ffffff22; border-radius: 24px; padding: clamp(20px, 5vw, 42px); background: #17121ddd; box-shadow: 0 24px 90px #0009; }
-    .eyebrow { color: #c7a8ed; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; }
-    h1 { margin: 8px 0 6px; font: 700 clamp(2rem, 6vw, 3.5rem) Georgia, serif; }
-    .sub { color: #c3b8cc; margin: 0 0 28px; }
-    .arena { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; }
-    .fighter { padding: 22px; border: 1px solid #ffffff20; border-radius: 18px; background: #ffffff08; }
-    .avatar { font-size: 4rem; text-align: center; filter: drop-shadow(0 10px 16px #0008); }
-    .fighter h2 { text-align: center; margin: 8px 0 18px; }
-    .hp-label { display: flex; justify-content: space-between; font-size: .85rem; color: #d8cde2; margin-bottom: 7px; }
-    .bar { height: 12px; border-radius: 9px; overflow: hidden; background: #ffffff1c; }
-    .fill { height: 100%; width: 100%; background: linear-gradient(90deg, #48d597, #a5f1b7); transition: width .35s; }
-    .enemy .fill { background: linear-gradient(90deg, #ff5274, #ffb05c); }
-    .vs { color: #a98abf; font: italic 700 1.4rem Georgia, serif; }
-    .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-    button { border: 0; border-radius: 11px; padding: 12px 20px; color: white; font-weight: 700; cursor: pointer; background: #8750bb; box-shadow: 0 5px 18px #8750bb55; transition: transform .15s, filter .15s; }
-    button:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.15); }
-    button:disabled { cursor: not-allowed; opacity: .45; }
-    #restart { background: #ffffff16; box-shadow: none; border: 1px solid #ffffff26; }
-    #log { min-height: 54px; margin: 22px 0 0; padding: 14px 16px; border-radius: 12px; background: #09070dcc; color: #e5d9ed; text-align: center; line-height: 1.5; }
-    @media (max-width: 600px) { .arena { grid-template-columns: 1fr; gap: 10px; } .vs { text-align: center; } .fighter { padding: 16px; } .avatar { font-size: 3rem; } }
+    :root { --ink:#f8eaf0; --rose:#ff6e9a; --red:#a50d25; --black:#090407; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; overflow:hidden; font-family:Georgia, serif; color:var(--ink); background:radial-gradient(circle at 50% 20%,#3b101b 0,#12070b 55%,#050203 100%); }
+    body::after { content:""; position:fixed; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px); }
+    #scene { position:relative; min-height:100vh; display:grid; grid-template-columns:minmax(260px,38%) 1fr; }
+    #portrait { position:relative; overflow:hidden; border-right:1px solid #ffb2c733; background:linear-gradient(135deg,#160910,#420d1a); }
+    #portrait::before { content:""; position:absolute; width:55%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,#ffdce5 0 7%,#b66a7f 8% 17%,transparent 18%); top:12%; left:22%; filter:drop-shadow(0 25px 30px #000); }
+    .character { position:absolute; bottom:11%; left:50%; width:min(420px,84%); height:58%; transform:translateX(-50%); transition:.5s; }
+    .head { position:absolute; left:50%; top:0; width:180px; height:210px; transform:translateX(-50%); border-radius:48% 48% 44% 44%; background:#f2cdbb; box-shadow:inset 0 -18px 30px #ad7568; }
+    .hair { position:absolute; z-index:-1; left:-24px; top:-30px; width:228px; height:250px; border-radius:48% 48% 42% 42%; background:var(--hair,#5a302c); box-shadow:0 15px 35px #0008; }
+    .eyes { position:absolute; top:92px; left:42px; width:96px; display:flex; justify-content:space-between; }
+    .eye { width:18px; height:28px; border-radius:50%; background:#d9ecdd; border:5px solid #6c7e70; box-shadow:0 0 12px var(--glow,#9fd4bd); }
+    .body { position:absolute; left:50%; bottom:-20px; width:300px; height:220px; transform:translateX(-50%); border-radius:80px 80px 15px 15px; background:var(--coat,#e6dce2); box-shadow:0 22px 40px #0009; }
+    #label { position:absolute; left:24px; bottom:24px; z-index:3; font:700 13px Arial,sans-serif; letter-spacing:.18em; text-transform:uppercase; color:#ffdce6; background:#090407aa; border:1px solid #ffc1d466; border-radius:999px; padding:8px 12px; }
+    #story { min-width:0; display:flex; flex-direction:column; justify-content:flex-end; padding:clamp(20px,5vw,70px); }
+    #top { position:absolute; right:28px; top:22px; display:flex; gap:8px; }
+    #top span { font:600 11px Arial,sans-serif; letter-spacing:.08em; background:#0008; border:1px solid #ffffff22; border-radius:999px; padding:7px 10px; }
+    #chapter { margin:0 0 12px; font:700 12px Arial,sans-serif; letter-spacing:.18em; text-transform:uppercase; color:#ffadc5; }
+    #speaker { font:700 28px Georgia,serif; margin:0 0 10px; }
+    #text { min-height:150px; max-width:820px; font-size:clamp(17px,2vw,23px); line-height:1.6; white-space:pre-line; text-shadow:0 2px 8px #000; }
+    #choices { display:grid; gap:10px; margin-top:18px; }
+    .choice { width:100%; text-align:left; border:1px solid #ffc1d455; border-radius:12px; background:#19090fcc; color:#fff5f8; font:600 16px Georgia,serif; padding:14px 16px; cursor:pointer; transition:.16s; }
+    .choice:hover { transform:translateX(5px); border-color:#ff86a8; background:#7a172ccc; }
+    #next { align-self:flex-end; margin-top:18px; border:1px solid #ffc1d466; border-radius:10px; background:#9f1026; color:white; padding:12px 20px; font:700 13px Arial,sans-serif; letter-spacing:.08em; cursor:pointer; }
+    #ending { display:none; position:fixed; inset:0; z-index:20; place-items:center; padding:24px; background:#090305e8; backdrop-filter:blur(8px); }
+    #ending.show { display:grid; }
+    .ending-card { max-width:680px; text-align:center; border:1px solid #ffc1d466; border-radius:24px; background:#16070eee; padding:34px; box-shadow:0 30px 100px #000; }
+    .ending-card h2 { font-size:clamp(30px,6vw,54px); margin:8px 0; }
+    .ending-card p { line-height:1.6; }
+    .ending-card button { border:0; border-radius:10px; background:#aa1830; color:white; padding:12px 18px; font-weight:bold; cursor:pointer; }
+    @media (max-width:720px) {
+      #scene { grid-template-columns:1fr; grid-template-rows:38vh 1fr; }
+      #portrait { border-right:0; border-bottom:1px solid #ffb2c733; }
+      .character { bottom:-32%; height:80%; }
+      .head { width:120px; height:140px; }
+      .hair { width:152px; height:168px; left:-16px; }
+      .eyes { top:62px; left:28px; width:64px; }
+      .eye { width:12px; height:20px; border-width:3px; }
+      .body { width:220px; height:150px; }
+      #story { padding:18px 16px; }
+      #top { display:none; }
+      #text { min-height:110px; font-size:16px; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <p class="eyebrow">A tiny turn-based adventure</p>
-    <h1>Hero vs Goblin</h1>
-    <p class="sub">Take turns attacking. Can your hero win?</p>
-    <section class="arena" aria-label="Battle status">
-      <article class="fighter">
-        <div class="avatar" aria-hidden="true">🧙</div>
-        <h2>Hero</h2>
-        <div class="hp-label"><span>Health</span><strong id="heroHpText">100 / 100</strong></div>
-        <div class="bar"><div class="fill" id="heroBar"></div></div>
-      </article>
-      <div class="vs">VS</div>
-      <article class="fighter enemy">
-        <div class="avatar" aria-hidden="true">👹</div>
-        <h2>Goblin</h2>
-        <div class="hp-label"><span>Health</span><strong id="goblinHpText">60 / 60</strong></div>
-        <div class="bar"><div class="fill" id="goblinBar"></div></div>
-      </article>
-    </section>
-    <div class="actions">
-      <button id="attack">Attack · 20 damage</button>
-      <button id="restart">Restart battle</button>
-    </div>
-    <p id="log" role="status" aria-live="polite">A goblin blocks the path! Make your move.</p>
-  </main>
-  <script>
-    const maxHeroHp = 100;
-    const maxGoblinHp = 60;
-    let heroHp = maxHeroHp;
-    let goblinHp = maxGoblinHp;
-    const attackButton = document.querySelector('#attack');
-    const log = document.querySelector('#log');
-
-    function update() {
-      document.querySelector('#heroHpText').textContent = `${heroHp} / ${maxHeroHp}`;
-      document.querySelector('#goblinHpText').textContent = `${goblinHp} / ${maxGoblinHp}`;
-      document.querySelector('#heroBar').style.width = `${heroHp}%`;
-      document.querySelector('#goblinBar').style.width = `${(goblinHp / maxGoblinHp) * 100}%`;
-      attackButton.disabled = heroHp === 0 || goblinHp === 0;
-    }
-
-    attackButton.addEventListener('click', () => {
-      goblinHp = Math.max(0, goblinHp - 20);
-      if (goblinHp === 0) {
-        log.textContent = 'The goblin is defeated! You win!';
-      } else {
-        heroHp = Math.max(0, heroHp - 12);
-        log.textContent = heroHp === 0
-          ? 'The goblin lands the final hit. Try again!'
-          : `Hero hits for 20 damage. The goblin attacks back for 12. Your turn!`;
-      }
-      update();
-    });
-
-    document.querySelector('#restart').addEventListener('click', () => {
-      heroHp = maxHeroHp;
-      goblinHp = maxGoblinHp;
-      log.textContent = 'A goblin blocks the path! Make your move.';
-      update();
-    });
-
-    update();
-  </script>
+  <div id="scene">
+    <aside id="portrait">
+      <div class="character" id="character">
+        <div class="head"><div class="hair"></div><div class="eyes"><div class="eye"></div><div class="eye"></div></div></div>
+        <div class="body"></div>
+      </div>
+      <div id="label">Aris · Căn hộ tầng 6</div>
+    </aside>
+    <main id="story">
+      <div id="top"><span id="ceylanScore">Ceylan: 0</span><span id="kellenScore">Kellen: 0</span></div>
+      <p id="chapter">Hồi 0 · Ký ức dưới gốc anh đào</p>
+      <h1 id="speaker">Dẫn chuyện</h1>
+      <p id="text"></p>
+      <div id="choices"></div>
+      <button id="next">Tiếp tục ▸</button>
+    </main>
+  </div>
+  <div id="ending"><div class="ending-card"><p>ENDING</p><h2 id="endingTitle"></h2><p id="endingText"></p><button id="restart">Chơi lại</button></div></div>
+<script>
+const scenes={
+start:{chapter:'Hồi 0 · Ký ức dưới gốc anh đào',speaker:'Dẫn chuyện',person:'aris',text:'Aris là một cô gái 23 tuổi sống trong căn hộ tầng 6. Thuở nhỏ, cô quen Ceylan dưới gốc hoa anh đào. Sau này, Kellen trở thành người bạn hiền dịu ở trường.\n\nMột buổi tối, cô vô tình nhận ra màn hình điện thoại mờ thấy con gấu Mây Béo có một thấu kính lạ. Hai thế giới của cô bắt đầu rung chuyển.',next:'morning'},
+morning:{chapter:'Hồi 1 · Sự xuất hiện của hai người',speaker:'Aris',person:'aris',text:'Sáng thứ Sáu, Ceylan lái xe đợi trước cổng trường. Kellen cũng đứng ở hành lang nhìn theo cô. Cả hai đều quan trọng với Aris, nhưng lần này cô muốn một lời giải thích rõ ràng.',choices:[{text:'Đi cùng Ceylan, nhưng yêu cầu anh dừng việc theo dõi.',to:'ceylan',c:2,k:-1},{text:'Nói chuyện thẳng với Kellen ở thư viện.',to:'kellen',c:-1,k:2},{text:'Đi về với Lina và Hana, giữ khoảng cách với cả hai.',to:'independent',c:0,k:0}]},
+ceylan:{chapter:'Tuyến Ceylan · Thử thách ranh giới',speaker:'Ceylan',person:'ceylan',text:'Ceylan thừa nhận đã lắp camera trong con gấu bông để bảo vệ em. Anh không hề ngỡ em phát hiện. “Em là người duy nhất không bỏ rơi anh,” giọng anh rung nhẹ.',choices:[{text:'Dứt khoát yêu cầu anh tháo camera và chấm dứt việc theo dõi.',to:'ceylanRespect',c:3,k:0},{text:'Giữ im lặng và ở lại trong im lặng.',to:'ceylanTrap',c:4,k:-2},{text:'Bỏ ra khỏi xe và gọi Lina cùng Hana.',to:'independent',c:-2,k:0}]},
+kellen:{chapter:'Tuyến Kellen · Thư mục ẩn',speaker:'Kellen',person:'kellen',text:'Trong laptop của Kellen, Aris thấy thư mục chứa hàng nghìn ảnh chụp cô suốt nhiều năm. Kellen quỳ xuống, tay run: “Làm ơn đừng bỏ tôi.”',choices:[{text:'Yêu cầu cậu ấy xóa thư mục và giữ đúng ranh giới.',to:'kellenRespect',c:0,k:3},{text:'Bỏ đi ngay khi cậu không còn che giấu.',to:'kellenReject',c:0,k:-3},{text:'Giả vờ chưa biết và rời khỏi căn hộ.',to:'kellenSecret',c:0,k:-1}]},
+independent:{chapter:'Nhánh độc lập · Cuối con đường',speaker:'Aris',person:'aris',text:'Aris quyết định không để ai khác quyết định cuộc đời cô. Cô giữ bằng chứng, kể lại mọi chuyện cho Lina và Hana, rồi chuẩn bị ra khỏi thành phố.',choices:[{text:'Nhận học bổng ở nước ngoài và bắt đầu lại.',to:'endingFreedom'},{text:'Ở lại thành phố nhưng tuyệt đối giữ khoảng cách.',to:'endingWitness'}]},
+ceylanRespect:{chapter:'Tuyến Ceylan · Mái ấm sau bóng tối',speaker:'Ceylan',person:'ceylan',text:'Ceylan tháo hệ thống theo dõi trước mặt Aris. Anh vẫn là người ghen tuông và kín đáo, nhưng lần này anh học cách hỏi ý kiến thay vì chiếm đoạt.',next:'endingWarmCeylan'},
+ceylanTrap:{chapter:'Tuyến Ceylan · Không còn lối ra',speaker:'Ceylan',person:'ceylan',text:'Ceylan khóa cửa, đưa Aris trở lại căn phòng đầy ảnh của cô. Anh thì thầm: “Chỉ còn mình anh thôi.”',next:'endingCeylanDark'},
+kellenRespect:{chapter:'Tuyến Kellen · Xóa quá khứ',speaker:'Kellen',person:'kellen',text:'Kellen xóa thư mục trước mặt Aris và trao mật khẩu laptop cho cô. Cậu thừa nhận đã sai và hứa không biến tình yêu thành giam cầm.',next:'endingWarmKellen'},
+kellenReject:{chapter:'Tuyến Kellen · Cánh cửa đóng lại',speaker:'Kellen',person:'kellen',text:'Kellen giữ cửa và cầu xin Aris ở lại. Khi cô giằng ra, mắt cậu đầy nỗi sợ bị bỏ rơi—nhưng cánh cửa vẫn bị giữ chặt.',next:'endingKellenDark'},
+kellenSecret:{chapter:'Nhánh im lặng',speaker:'Aris',person:'aris',text:'Aris rời khỏi căn hộ nhưng vẫn biết cậu bây giờ đang theo dõi từng bước của cô. Vết nứt giữa hai người không bao giờ lành lại.',next:'endingCold'}
+};
+const endings={
+endingFreedom:{title:'Bức thư không địa chỉ',text:'Aris nhận học bổng ở nước ngoài. Mùa xuân tiếp theo, cô mở mắt trước bầu trời mới—tự do, tỉnh táo và không thuộc về ai.',tone:'warm'},
+endingWitness:{title:'Nhân chứng im lặng',text:'Aris giao toàn bộ bằng chứng cho Lina và Hana. Cả hai giúp cô nhận ra rằng yêu thương không phải là kiểm soát.',tone:'normal'},
+endingWarmCeylan:{title:'Mái ấm sau bóng tối',text:'Ba năm sau, Ceylan vẫn lạnh lùng với cả thế giới, nhưng đã học tôn trọng ranh giới. Aris giữ vai trò người bạn đời tự nguyện.',tone:'warm'},
+endingCeylanDark:{title:'Tiêu bản hoàn hảo',text:'Cửa khóa. Những tấm ảnh treo kín phòng. Ceylan gọi Aris là “duy nhất”—trong căn phòng không còn ai để cô tự do rời đi.',tone:'dark'},
+endingWarmKellen:{title:'Bản nhạc của hai người',text:'Kellen giữ lời hứa, xóa quá khứ theo dõi và học cách tin tưởng. Hai người bắt đầu lại chậm rãi, dựa trên sự chân thành.',tone:'warm'},
+endingKellenDark:{title:'Mặt nạ rơi xuống',text:'Kellen không còn nụ cười thư sinh. Cậu giữ chặt cánh cửa và lặp lại câu “đừng bỏ tôi” cho đến khi Aris mất khả năng chạy khỏi căn hộ.',tone:'dark'},
+endingCold:{title:'Gương vỡ',text:'Aris biết nhiều thứ hơn trước, nhưng cô chưa đủ can đảm đối diện. Giữa hai người chỉ còn khoảng lặng và một vết nứt không thể chạm.',tone:'dark'}
+};
+let state={c:0,k:0,scene:'start'};
+const sceneEl=document.querySelector('#character'),chapter=document.querySelector('#chapter'),speaker=document.querySelector('#speaker'),text=document.querySelector('#text'),choices=document.querySelector('#choices'),next=document.querySelector('#next'),label=document.querySelector('#label');
+function stylePerson(person){const body=sceneEl.querySelector('.body'),hair=sceneEl.querySelector('.hair'),eyes=sceneEl.querySelectorAll('.eye');if(person==='ceylan'){hair.style.background='#262333';body.style.background='#2b2838';body.style.setProperty('--x','0');eyes.forEach(e=>{e.style.borderColor='#3c4050';e.style.boxShadow='0 0 12px #a8b9d8'})}else if(person==='kellen'){hair.style.background='#cfc1a1';body.style.background='#dde7eb';eyes.forEach(e=>{e.style.borderColor='#7190a0';e.style.boxShadow='0 0 12px #b8dce9'})}else{hair.style.background='#765044';body.style.background='#e8ded6';eyes.forEach(e=>{e.style.borderColor='#6c7e70';e.style.boxShadow='0 0 12px #9fd4bd'})}}
+function render(){const s=scenes[state.scene];chapter.textContent=s.chapter;speaker.textContent=s.speaker;text.textContent=s.text;choices.innerHTML='';next.style.display=s.choices?'none':'';stylePerson(s.person||'aris');label.textContent=s.person==='ceylan'?`Ceylan · ${s.chapter}`:s.person==='kellen'?`Kellen · ${s.chapter}`:'Aris · Căn hộ tầng 6';document.querySelector('#ceylanScore').textContent=`Ceylan: ${state.c}`;document.querySelector('#kellenScore').textContent=`Kellen: ${state.k}`;if(s.choices){s.choices.forEach(choice=>{const b=document.createElement('button');b.className='choice';b.textContent=choice.text;b.onclick=()=>{state.c+=choice.c||0;state.k+=choice.k||0;if(choice.to.startsWith('ending'))showEnding(choice.to);else{state.scene=choice.to;render()}};choices.appendChild(b)})}}
+function showEnding(id){const e=endings[id];document.querySelector('#endingTitle').textContent=e.title;document.querySelector('#endingText').textContent=e.text;document.querySelector('#ending').classList.add('show');}
+next.onclick=()=>{const s=scenes[state.scene];if(s.to)state.scene=s.to;else if(s.next)state.scene=s.next;else return;if(s.next&&s.next.startsWith('ending'))showEnding(s.next);else render()};
+function startAgain(){state={c:0,k:0,scene:'start'};document.querySelector('#ending').classList.remove('show');render()}
+document.querySelector('#restart').onclick=startAgain;render();
+</script>
 </body>
 </html>
