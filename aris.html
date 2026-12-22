@@ -35,6 +35,7 @@
     .ending-card h2 { font-size:clamp(30px,6vw,54px); margin:8px 0; }
     .ending-card p { line-height:1.6; }
     .ending-card button { border:0; border-radius:10px; background:#aa1830; color:white; padding:12px 18px; font-weight:bold; cursor:pointer; }
+    #gameLink { position:absolute; left:28px; top:22px; z-index:5; text-decoration:none; font:700 11px Arial,sans-serif; letter-spacing:.08em; color:#ffe7ef; background:#090407cc; border:1px solid #ffc1d466; border-radius:999px; padding:8px 12px; }
     @media (max-width:720px) {
       #scene { grid-template-columns:1fr; grid-template-rows:38vh 1fr; }
       #portrait { border-right:0; border-bottom:1px solid #ffb2c733; }
@@ -69,6 +70,7 @@
     </main>
   </div>
   <div id="ending"><div class="ending-card"><p>ENDING</p><h2 id="endingTitle"></h2><p id="endingText"></p><button id="restart">Chơi lại</button></div></div>
+  <a id="gameLink" href="goblin.html">⚔ Hero vs Goblin</a>
 <script>
 const scenes={
 start:{chapter:'Hồi 0 · Ký ức dưới gốc anh đào',speaker:'Dẫn chuyện',person:'aris',text:'Aris là một cô gái 23 tuổi sống trong căn hộ tầng 6. Thuở nhỏ, cô quen Ceylan dưới gốc hoa anh đào. Sau này, Kellen trở thành người bạn hiền dịu ở trường.\n\nMột buổi tối, cô vô tình nhận ra màn hình điện thoại mờ thấy con gấu Mây Béo có một thấu kính lạ. Hai thế giới của cô bắt đầu rung chuyển.',next:'morning'},
